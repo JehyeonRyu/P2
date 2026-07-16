@@ -1,0 +1,38 @@
+---
+title: 'text'
+format:
+    revealjs:
+      theme: default
+---
+
+#### 1. abc
+
+abcdef
+$$
+\frac{P}{Q}
+$$
+
+abcdef $\frac{x}{y}$ dff
+
+미지수
+$$
+x $$
+는 3이다.
+
+---
+
+#### 2. def
+
+**ghiji**
+~~ghji~~
+###### abc
+
+---
+
+#### 3. jk1
+
+
+![Roosevelt](images/aa.jpg)
+
+---
+
