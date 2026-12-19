@@ -1,0 +1,157 @@
+---
+title: "Quarto로 발표자료 만들기"
+subtitle: "P2 코딩 동아리 · revealjs & PowerPoint"
+author: "Jehyeon Ryu"
+date: today
+format:
+  revealjs:
+    theme: [default, custom.scss]   # 기본 테마 + 내 글씨체·글씨 크기 설정
+    slide-number: true
+    transition: slide
+    footer: "P2 · Quarto slides"
+  pptx:
+    reference-doc: template.pptx    # PPT 글씨체·색은 이 템플릿에서 바꿈
+---
+
+# 1. 기본 구조
+
+## 슬라이드 나누기
+
+- `#` → 섹션(구분) 슬라이드
+- `##` → 일반 슬라이드 (제목 있음)
+- `---` → 제목 없는 새 슬라이드
+
+. . .
+
+`. . .` 를 넣으면 여기서 한 번 멈췄다가 다음 내용이 나온다.
+
+## 순서대로 나타나는 목록
+
+::: {.incremental}
+- 첫 번째 항목
+- 두 번째 항목
+- 세 번째 항목
+:::
+
+::: {.notes}
+발표자 노트: 발표 중 키보드 S를 누르면 이 노트가 보이는 발표자 화면이 열린다.
+:::
+
+## 두 단으로 나누기
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**왼쪽**
+
+- 설명 텍스트
+- 수식도 그대로: $PV = nRT$
+:::
+
+::: {.column width="50%"}
+**오른쪽**
+
+```python
+import numpy as np
+x = np.linspace(0, 1, 5)
+print(x)
+```
+:::
+
+::::
+
+---
+
+제목 없는 슬라이드 (`---`)
+
+# 2. 글씨 크기 조절
+
+## 방법 ① 전체 크기: `custom.scss`
+
+```scss
+/*-- scss:defaults --*/
+$presentation-font-size-root: 32px;  // 기본 40px
+$presentation-h2-font-size: 1.4em;   // ## 제목 크기
+```
+
+[슬라이드 전체 글씨가 이 기준값에 맞춰 바뀐다.]{.caption}
+
+## 방법 ② 슬라이드 하나만 작게 {.smaller}
+
+제목 옆에 `{.smaller}` 를 붙이면 이 슬라이드만 글씨가 작아진다.
+
+- 내용이 많은 표나 긴 목록에 사용
+- 그래도 넘치면 `{.scrollable}` 로 스크롤 가능하게
+
+| 식 | Z | V (m³/mol) |
+|---|---|---|
+| Virial | 1.0649 | 0.0022074 |
+| RK | 0.9277 | 0.0019153 |
+| SRK | 0.9284 | 0.0019168 |
+
+## 방법 ③ 글자 일부만
+
+[작은 글씨]{style="font-size: 60%"} 와 [큰 글씨]{style="font-size: 150%"} 를 한 줄에.
+
+[강조 클래스로 색과 굵기도]{.highlight}
+
+::: {style="font-size: 0.7em"}
+이 블록 전체를 0.7배 크기로.
+:::
+
+## 방법 ④ 화면에 꽉 차게
+
+::: {.r-fit-text}
+FIT TEXT
+:::
+
+# 3. 글씨체 변경
+
+## Google Fonts 불러오기
+
+```scss
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+
+$font-family-sans-serif: "Noto Sans KR", sans-serif;  // 본문
+$presentation-heading-font: "Noto Sans KR", sans-serif; // 제목
+$font-family-monospace: "JetBrains Mono", monospace;     // 코드
+```
+
+- `@import` 로 폰트 불러오고 → 변수에 이름 넣기
+- 한글은 Noto Sans KR, Nanum Gothic, Pretendard 등
+
+## 배경 바꾸기 {background-color="#0f4c5c"}
+
+[제목 옆 `{background-color="#0f4c5c"}` 로 배경색 지정]{style="color: white"}
+
+# 4. PowerPoint로 만들기
+
+## 같은 파일로 .pptx 만들기
+
+```bash
+quarto render slides.qmd --to pptx     # PPT만
+quarto render slides.qmd               # revealjs + PPT 둘 다
+quarto preview slides.qmd              # 고치면서 바로 보기
+```
+
+- YAML의 `format:` 아래에 `revealjs:` 와 `pptx:` 를 둘 다 적으면 한 파일로 두 형식
+- `.notes` 는 PPT 발표자 노트로 들어감
+
+## PPT 글씨체·색 바꾸기
+
+1. 템플릿 만들기
+
+   ```bash
+   quarto pandoc -o template.pptx --print-default-data-file reference.pptx
+   ```
+
+2. PowerPoint에서 `template.pptx` 열기 → **보기 → 슬라이드 마스터** 에서 글씨체·크기·색 수정
+3. YAML에 `reference-doc: template.pptx` → 다시 렌더링
+
+[`custom.scss` 는 revealjs(HTML)에만 적용되고, PPT는 템플릿이 결정한다.]{.caption}
+
+## 끝
+
+- revealjs: 웹 브라우저로 발표, 애니메이션·코드·수식에 강함
+- pptx: 학교·학회 제출용, PowerPoint에서 추가 수정 가능

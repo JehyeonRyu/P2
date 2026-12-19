@@ -7,3 +7,4 @@
 | 3 | [van der Waals 상태방정식 (제논)](03_van_der_waals.md) | 임계점 계산, 등온선 |
 | 4 | [제1종 Bessel 함수](04_bessel.md) | `scipy.special.jv` |
 | 5 | [수소 원자 2pz 오비탈](05_hydrogen_2pz.md) | `sph_harm_y`, `genlaguerre`, 3D scatter |
+| 6 | [Quarto로 발표자료 만들기](06_quarto_slides.md) | Quarto revealjs, SCSS, pptx 템플릿 |
